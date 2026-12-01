@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: practice
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password: password
+    driverClassName: org.h2.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+  h2:
+    console:
+      enabled: true
+server:
+  port: 8080
+  logging:
+    file:
+      name: /Users/vladkrivonos/Logs
+      max-size: 50MB
+    pattern:
+      console: "%d{HH:mm:ss.SSS} %msg%n"
+      file: "%d %-5level [%thread] %logger : %msg%n"
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: "*"
+delay: 1000
