@@ -15,8 +15,10 @@ server:
   port: 8080
   logging:
     file:
-      name: /Users/vladkrivonos/Logs
-      max-size: 50MB
+      name: /Users/vladkrivonos/Logs/controller.log
+    logback:
+      rollingpolicy:
+        max-file-size: 50MB
     pattern:
       console: "%d{HH:mm:ss.SSS} %msg%n"
       file: "%d %-5level [%thread] %logger : %msg%n"

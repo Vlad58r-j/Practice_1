@@ -27,8 +27,7 @@ public class IntegrationController {
 
     private final IntegrationService service;
 
-    @GetMapping(path = "/v2/checkAccount", consumes = MediaType.APPLICATION_JSON_VALUE,
-            produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(path = "/v2/checkAccount", produces = MediaType.APPLICATION_JSON_VALUE)
     @Operation(summary = "Проверяет информацию о задолженностях по карте клиента")
     public ResponseEntity<CheckAccountResponseModel> checkAccount(@RequestParam String acc,
                                                                   @RequestParam Integer days) {
@@ -39,7 +38,7 @@ public class IntegrationController {
                 .body(model);
     }
 
-    @PostMapping(path = "/v2/payment", consumes = MediaType.APPLICATION_JSON_VALUE,
+    @PostMapping(path = "/v2/payment/", consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE)
     @Parameter(name = "BankCode", required = true, in = ParameterIn.HEADER)
     @Operation(summary = "Подтверждение платежей")
@@ -50,7 +49,7 @@ public class IntegrationController {
 
         HttpHeaders responseHeaders = new HttpHeaders();
         String dataCalling = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"));
-        responseHeaders.add("ProcessingTime", dataCalling);
+        responseHeaders.add("ProcessingTIme", dataCalling);
 
         PaymentResponseModel responseModel = service.getPaymentConfirmation(model, bankCode);
 

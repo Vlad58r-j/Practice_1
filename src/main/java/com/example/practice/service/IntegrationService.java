@@ -50,12 +50,12 @@ public class IntegrationService {
 
         contactModel.setName("HL pay company");
         contactModel.setTelecom(generateTelecomList(bankCode));
+        List<ContactModel> contactModelResponse = List.of(contactModel);
 
         responseModel.setTransactionId(model.getTransactionId());
         responseModel.setBankBik("1234567890");
         responseModel.setStatus("accepted");
-        responseModel.setContact(contactModel);
-
+        responseModel.setContact(contactModelResponse);
 
         return responseModel;
     }
