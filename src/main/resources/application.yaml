@@ -13,15 +13,15 @@ spring:
       enabled: true
 server:
   port: 8080
-  logging:
-    file:
-      name: /Users/vladkrivonos/Logs/controller.log
-    logback:
-      rollingpolicy:
-        max-file-size: 50MB
-    pattern:
-      console: "%d{HH:mm:ss.SSS} %msg%n"
-      file: "%d %-5level [%thread] %logger : %msg%n"
+#  logging:
+##    file:
+##      name: /logs/controller.log
+#    logback:
+#      rollingpolicy:
+#        max-file-size: 50MB
+#    pattern:
+#      console: "%d{HH:mm:ss.SSS} %msg%n"
+#      file: "%d %-5level [%thread] %logger : %msg%n"
 management:
   endpoints:
     web:
